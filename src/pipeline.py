@@ -92,6 +92,7 @@ def find_blender():
 
     # 3. Common Windows paths
     common_paths = [
+        r"C:\Program Files\Blender Foundation\Blender 5.0\blender.exe",
         r"C:\Program Files\Blender Foundation\Blender 4.2\blender.exe",
         r"C:\Program Files\Blender Foundation\Blender 4.1\blender.exe",
         r"C:\Program Files\Blender Foundation\Blender 4.0\blender.exe",
