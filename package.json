@@ -1,0 +1,24 @@
+{
+  "name": "glb-gen",
+  "version": "1.0.0",
+  "description": "Automated GLB animation generator for exercise movements",
+  "main": "index.js",
+  "bin": {
+    "glb-gen": "./bin/glb-gen.js"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "glb",
+    "animation",
+    "blender",
+    "exercise"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "gltf-validator": "^2.0.0-dev.3.10"
+  }
+}
