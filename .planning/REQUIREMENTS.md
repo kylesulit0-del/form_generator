@@ -1,7 +1,7 @@
 # Requirements: GLB Movement Generator
 
 **Defined:** 2026-02-24
-**Core Value:** Given any supported exercise name, produce a correct, looping 3D animation as a self-contained GLB file — no manual intervention required.
+**Core Value:** Given any supported exercise name, produce a correct, looping 3D animation as a self-contained GLB file -- no manual intervention required.
 
 ## v1 Requirements
 
@@ -21,19 +21,19 @@ Requirements for initial release. Each maps to roadmap phases.
 - [ ] **RSCH-02**: Tool searches for exercise video URLs suitable for pose extraction
 - [ ] **RSCH-03**: Tool searches for biomechanical text descriptions of the exercise movement phases
 
-### Data Acquisition — Tier 1 (BVH/FBX)
+### Data Acquisition -- Tier 1 (BVH/FBX)
 
 - [ ] **BVH-01**: Tool can download open-source BVH/FBX files found via web research
 - [ ] **BVH-02**: Tool retargets imported BVH skeleton onto the project's standardized armature
 - [ ] **BVH-03**: Retargeting handles bone name mapping and rest-pose alignment (T-pose reference)
 
-### Data Acquisition — Tier 2 (Video Extraction)
+### Data Acquisition -- Tier 2 (Video Extraction)
 
 - [ ] **VID-01**: Tool can download or process exercise video/GIF found via web research
 - [ ] **VID-02**: Tool extracts 3D pose landmarks from video using MediaPipe
 - [ ] **VID-03**: Tool converts MediaPipe landmarks (positions) to bone rotations for the armature
 
-### Data Acquisition — Tier 3 (LLM Keyframes)
+### Data Acquisition -- Tier 3 (LLM Keyframes)
 
 - [ ] **LLM-01**: Tool sends biomechanical text descriptions to Claude with a structured output schema
 - [ ] **LLM-02**: Claude returns joint angle keyframes in a standardized KeyframeData JSON format
@@ -97,40 +97,40 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PIPE-01 | — | Pending |
-| PIPE-02 | — | Pending |
-| PIPE-03 | — | Pending |
-| PIPE-04 | — | Pending |
-| PIPE-05 | — | Pending |
-| RSCH-01 | — | Pending |
-| RSCH-02 | — | Pending |
-| RSCH-03 | — | Pending |
-| BVH-01 | — | Pending |
-| BVH-02 | — | Pending |
-| BVH-03 | — | Pending |
-| VID-01 | — | Pending |
-| VID-02 | — | Pending |
-| VID-03 | — | Pending |
-| LLM-01 | — | Pending |
-| LLM-02 | — | Pending |
-| LLM-03 | — | Pending |
-| CASC-01 | — | Pending |
-| CASC-02 | — | Pending |
-| CASC-03 | — | Pending |
-| QUAL-01 | — | Pending |
-| QUAL-02 | — | Pending |
-| QUAL-03 | — | Pending |
-| EXER-01 | — | Pending |
-| EXER-02 | — | Pending |
-| EXER-03 | — | Pending |
-| EXER-04 | — | Pending |
-| EXER-05 | — | Pending |
+| PIPE-01 | Phase 1 | Pending |
+| PIPE-02 | Phase 1 | Pending |
+| PIPE-03 | Phase 1 | Pending |
+| PIPE-04 | Phase 1 | Pending |
+| PIPE-05 | Phase 1 | Pending |
+| RSCH-01 | Phase 2 | Pending |
+| RSCH-02 | Phase 2 | Pending |
+| RSCH-03 | Phase 2 | Pending |
+| BVH-01 | Phase 3 | Pending |
+| BVH-02 | Phase 3 | Pending |
+| BVH-03 | Phase 3 | Pending |
+| VID-01 | Phase 3 | Pending |
+| VID-02 | Phase 3 | Pending |
+| VID-03 | Phase 3 | Pending |
+| LLM-01 | Phase 2 | Pending |
+| LLM-02 | Phase 2 | Pending |
+| LLM-03 | Phase 2 | Pending |
+| CASC-01 | Phase 2 | Pending |
+| CASC-02 | Phase 2 | Pending |
+| CASC-03 | Phase 2 | Pending |
+| QUAL-01 | Phase 1 | Pending |
+| QUAL-02 | Phase 4 | Pending |
+| QUAL-03 | Phase 1 | Pending |
+| EXER-01 | Phase 4 | Pending |
+| EXER-02 | Phase 4 | Pending |
+| EXER-03 | Phase 4 | Pending |
+| EXER-04 | Phase 4 | Pending |
+| EXER-05 | Phase 4 | Pending |
 
 **Coverage:**
 - v1 requirements: 28 total
-- Mapped to phases: 0
-- Unmapped: 28 ⚠️
+- Mapped to phases: 28
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-24*
-*Last updated: 2026-02-24 after initial definition*
+*Last updated: 2026-02-24 after roadmap creation*
