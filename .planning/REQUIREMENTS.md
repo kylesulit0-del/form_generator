@@ -9,11 +9,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Pipeline Foundation
 
-- [ ] **PIPE-01**: User can run a single CLI command with an exercise name and receive a GLB file
+- [x] **PIPE-01**: User can run a single CLI command with an exercise name and receive a GLB file
 - [ ] **PIPE-02**: Tool uses a consistent humanoid armature (stick figure or low-poly) across all exports
 - [ ] **PIPE-03**: Exported GLB file contains embedded animation playable in standard viewers
-- [ ] **PIPE-04**: Output file is saved with timestamp to /exports directory
-- [ ] **PIPE-05**: Tool runs as a two-process architecture (main Python + Blender headless subprocess via JSON)
+- [x] **PIPE-04**: Output file is saved with timestamp to /exports directory
+- [x] **PIPE-05**: Tool runs as a two-process architecture (main Python + Blender headless subprocess via JSON)
 
 ### Web Research
 
@@ -97,11 +97,11 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PIPE-01 | Phase 1 | Pending |
+| PIPE-01 | Phase 1 | Complete |
 | PIPE-02 | Phase 1 | Pending |
 | PIPE-03 | Phase 1 | Pending |
-| PIPE-04 | Phase 1 | Pending |
-| PIPE-05 | Phase 1 | Pending |
+| PIPE-04 | Phase 1 | Complete |
+| PIPE-05 | Phase 1 | Complete |
 | RSCH-01 | Phase 2 | Pending |
 | RSCH-02 | Phase 2 | Pending |
 | RSCH-03 | Phase 2 | Pending |
