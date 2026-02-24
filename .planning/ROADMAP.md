@@ -29,11 +29,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The animation loops seamlessly with no visible jump between last and first frame
   4. The humanoid figure stands upright and oriented correctly in viewers that use Y-up (glTF standard) and in Blender (Z-up)
   5. Running the pipeline twice produces clean output both times (no naming collisions or corrupted state)
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 01-01: TBD
-- [ ] 01-02: TBD
+- [ ] 01-01-PLAN.md -- Project scaffold, Node.js CLI, Python orchestrator, squat keyframe JSON, GLB validation
+- [ ] 01-02-PLAN.md -- Blender script (armature, mannequin mesh, keyframes, GLB export) and visual verification
 
 ### Phase 2: Research and LLM Generation
 **Goal**: Users can input any of the five core exercises and receive a GLB with LLM-generated motion, powered by automatic web research for biomechanical context
