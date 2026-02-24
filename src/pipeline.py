@@ -196,7 +196,9 @@ def main():
     keyframe_data = load_keyframes(exercise)
     n_keyframes = len(keyframe_data.get("keyframes", []))
     elapsed = time.time() - step_start
-    print(f"done ({elapsed:.2f}s) [{n_keyframes} keyframes, {keyframe_data.get('fps', '?')} FPS]")
+    interp = keyframe_data.get("interpolation", "LINEAR")
+    schema_v = keyframe_data.get("schema_version", 1)
+    print(f"done ({elapsed:.2f}s) [{n_keyframes} keyframes, {keyframe_data.get('fps', '?')} FPS, {interp} interp, v{schema_v}]")
 
     # Step 2: Find Blender
     step_start = time.time()

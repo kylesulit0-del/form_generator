@@ -507,15 +507,26 @@ def apply_keyframes(arm_obj, keyframe_data):
             rot = bone_data["rotation"]  # [w, x, y, z]
             pb.rotation_quaternion = Quaternion((rot[0], rot[1], rot[2], rot[3]))
             pb.keyframe_insert(data_path="rotation_quaternion", frame=frame)
+
+            # Root motion: insert location keyframes if present
+            if "location" in bone_data:
+                loc = bone_data["location"]
+                pb.location = Vector((loc[0], loc[1], loc[2]))
+                pb.keyframe_insert(data_path="location", frame=frame)
+
             bones_animated.add(bone_name)
 
-    # Set LINEAR interpolation on ALL keyframe points
+    # Set interpolation on ALL keyframe points (default LINEAR for backward compat)
+    interp_mode = keyframe_data.get("interpolation", "LINEAR")
     if arm_obj.animation_data and arm_obj.animation_data.action:
         action = arm_obj.animation_data.action
         fcurves = _get_fcurves(action)
         for fcurve in fcurves:
             for kp in fcurve.keyframe_points:
-                kp.interpolation = 'LINEAR'
+                kp.interpolation = interp_mode
+                if interp_mode == 'BEZIER':
+                    kp.handle_left_type = 'AUTO_CLAMPED'
+                    kp.handle_right_type = 'AUTO_CLAMPED'
 
     bpy.ops.object.mode_set(mode='OBJECT')
 
