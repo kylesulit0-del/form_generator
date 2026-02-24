@@ -15,6 +15,9 @@ import argparse
 import json
 import math
 
+# Ensure src/ is on the path so mannequin module can be imported
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 try:
     import bpy
     from mathutils import Vector, Quaternion, Matrix
@@ -39,6 +42,8 @@ def parse_args():
     parser = argparse.ArgumentParser(description="Blender mannequin GLB generator")
     parser.add_argument("--json", required=True, help="Path to keyframe JSON file")
     parser.add_argument("--output", required=True, help="Output GLB file path")
+    parser.add_argument("--mesh-quality", choices=["athletic", "legacy"], default="athletic",
+                        help="Mesh quality: 'athletic' (new lofted) or 'legacy' (old primitives)")
     return parser.parse_args(argv)
 
 
@@ -537,7 +542,7 @@ def apply_keyframes(arm_obj, keyframe_data):
 # GLB Export
 # ──────────────────────────────────────────────────────────────────────
 
-def export_glb(output_path):
+def export_glb(output_path, apply_modifiers=False):
     """Export the scene as a GLB file with embedded animation."""
     print(f"  [Blender] Exporting GLB to: {output_path}")
 
@@ -561,7 +566,7 @@ def export_glb(output_path):
         export_frame_step=1,
         export_force_sampling=True,
         export_current_frame=False,
-        export_apply=False,
+        export_apply=apply_modifiers,
     )
 
     # Verify the file was created
@@ -599,13 +604,19 @@ def main():
 
     # Step 3: Create material and mannequin meshes
     material = create_material()
-    create_mannequin_meshes(arm_obj, material)
+    if args.mesh_quality == "athletic":
+        from mannequin import create_athletic_mannequin
+        create_athletic_mannequin(arm_obj, material)
+    else:
+        create_mannequin_meshes(arm_obj, material)
 
     # Step 4: Apply keyframes
     apply_keyframes(arm_obj, keyframe_data)
 
     # Step 5: Export GLB
-    export_glb(args.output)
+    # Athletic mode uses export_apply=True so the exporter applies SUBSURF
+    # while keeping Armature as the glTF skin
+    export_glb(args.output, apply_modifiers=(args.mesh_quality == "athletic"))
 
     print("  [Blender] Done!")
 

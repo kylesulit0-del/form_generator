@@ -34,6 +34,12 @@ def parse_args():
         "exercise",
         help="Name of the exercise (e.g., squat)",
     )
+    parser.add_argument(
+        "--mesh-quality",
+        choices=["athletic", "legacy"],
+        default="athletic",
+        help="Mesh quality: 'athletic' (new lofted) or 'legacy' (old primitives)",
+    )
     return parser.parse_args()
 
 
@@ -112,7 +118,7 @@ def find_blender():
     sys.exit(1)
 
 
-def run_blender(blender_path, keyframe_data, output_path):
+def run_blender(blender_path, keyframe_data, output_path, mesh_quality="athletic"):
     """Invoke Blender in headless mode with the build script.
 
     Writes keyframe data to a temp JSON file, passes it to the
@@ -142,6 +148,8 @@ def run_blender(blender_path, keyframe_data, output_path):
             tmp_json.name,
             "--output",
             output_path,
+            "--mesh-quality",
+            mesh_quality,
         ]
 
         result = subprocess.run(
@@ -217,7 +225,7 @@ def main():
     output_path = generate_output_path(exercise)
     output_path_abs = os.path.abspath(output_path)
 
-    run_blender(blender_path, keyframe_data, output_path_abs)
+    run_blender(blender_path, keyframe_data, output_path_abs, args.mesh_quality)
     elapsed = time.time() - step_start
     print(f"done ({elapsed:.2f}s)")
 
